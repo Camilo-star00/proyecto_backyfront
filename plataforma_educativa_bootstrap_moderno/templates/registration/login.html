@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-5 col-md-7">
+    <div class="content-card bg-white p-4 p-md-5">
+      <div class="text-center mb-4">
+        <div class="icon-circle bg-primary-subtle text-primary mx-auto mb-3">
+          <i class="fa-solid fa-right-to-bracket"></i>
+        </div>
+        <h2 class="fw-bold">Iniciar sesión</h2>
+        <p class="subtle mb-0">Accede a la plataforma educativa.</p>
+      </div>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary w-100 py-2">Entrar</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="content-card bg-white p-4 p-md-5">
+      <div class="text-center mb-4">
+        <div class="icon-circle bg-success-subtle text-success mx-auto mb-3">
+          <i class="fa-solid fa-user-plus"></i>
+        </div>
+        <h2 class="fw-bold">Registro de usuario</h2>
+        <p class="subtle mb-0">Crea una cuenta para ingresar a la plataforma.</p>
+      </div>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success w-100 py-2">Registrarse</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

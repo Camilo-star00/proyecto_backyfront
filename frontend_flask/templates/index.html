@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+
+<div class="row mb-5">
+
+<div class="col-md-12">
+
+<div class="p-5 bg-primary text-white rounded shadow">
+
+<h1>
+
+Gestiona cursos, lecciones e inscripciones
+
+</h1>
+
+<p>
+
+Frontend desarrollado con Flask consumiendo la API REST creada en Django.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="row">
+
+{% for curso in cursos %}
+
+<div class="col-md-4 mb-4">
+
+<div class="card shadow h-100">
+
+<div class="card-body">
+
+<h4>{{ curso.titulo }}</h4>
+
+<p>{{ curso.descripcion }}</p>
+
+<hr>
+
+<p>
+
+<strong>Categoría:</strong>
+
+{{ curso.categoria }}
+
+</p>
+
+<p>
+
+<strong>Nivel:</strong>
+
+{{ curso.nivel }}
+
+</p>
+
+<p>
+
+<strong>Precio:</strong>
+
+${{ curso.precio }}
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

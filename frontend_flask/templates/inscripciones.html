@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block titulo %}
+Inscripciones
+{% endblock %}
+
+{% block contenido %}
+
+<h2 class="mb-4">
+    Inscripciones
+</h2>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-primary">
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Estudiante</th>
+
+            <th>Curso</th>
+
+            <th>Fecha</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {% for inscripcion in inscripciones %}
+
+        <tr>
+
+            <td>{{ inscripcion.id }}</td>
+
+            <td>{{ inscripcion.estudiante }}</td>
+
+            <td>{{ inscripcion.curso }}</td>
+
+            <td>{{ inscripcion.fecha_inscripcion }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

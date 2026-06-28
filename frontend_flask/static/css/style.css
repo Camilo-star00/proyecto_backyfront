@@ -1,0 +1,25 @@
+body{
+    background:#eef2ff;
+}
+
+.card{
+    border:none;
+    border-radius:15px;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.bg-primary{
+    background:linear-gradient(90deg,#304ffe,#512da8)!important;
+}
+
+.navbar{
+    padding:15px;
+}
+
+h1{
+    font-weight:bold;
+}

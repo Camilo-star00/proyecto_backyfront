@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero-card p-5 mb-4">
+    <div class="row align-items-center">
+        <div class="col-lg-8 position-relative" style="z-index:2;">
+            <span class="badge rounded-pill text-bg-light mb-3 text-primary px-3 py-2">Panel principal</span>
+            <h1 class="display-5 fw-bold">Gestiona cursos, lecciones e inscripciones en un solo lugar</h1>
+            <p class="lead mt-3 mb-4">
+                Plataforma educativa construida con Django + MySQL. Ideal para que instructores publiquen cursos,
+                organicen lecciones y controlen el progreso de los estudiantes sin morir en el intento.
+            </p>
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="{% url 'lista_cursos' %}" class="btn btn-light btn-lg px-4">
+                    <i class="fa-solid fa-book-open me-2"></i>Ver cursos
+                </a>
+                <a href="{% url 'lista_inscripciones' %}" class="btn btn-outline-light btn-lg px-4">
+                    <i class="fa-solid fa-chart-line me-2"></i>Inscripciones
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="stat-card p-4 bg-white h-100">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="subtle mb-1">Módulo</p>
+                    <h4 class="mb-0 fw-bold">Cursos</h4>
+                </div>
+                <div class="icon-circle bg-primary-subtle text-primary">
+                    <i class="fa-solid fa-book"></i>
+                </div>
+            </div>
+            <p class="subtle mt-3 mb-0">Administra la oferta académica, el nivel, la categoría y el precio de cada curso.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card p-4 bg-white h-100">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="subtle mb-1">Módulo</p>
+                    <h4 class="mb-0 fw-bold">Lecciones</h4>
+                </div>
+                <div class="icon-circle bg-success-subtle text-success">
+                    <i class="fa-solid fa-circle-play"></i>
+                </div>
+            </div>
+            <p class="subtle mt-3 mb-0">Organiza contenido, orden, duración, material PDF y recursos de cada lección.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card p-4 bg-white h-100">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <p class="subtle mb-1">Módulo</p>
+                    <h4 class="mb-0 fw-bold">Inscripciones</h4>
+                </div>
+                <div class="icon-circle bg-warning-subtle text-warning">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+            </div>
+            <p class="subtle mt-3 mb-0">Controla pagos, progreso, reseñas, calificaciones y certificados de los estudiantes.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

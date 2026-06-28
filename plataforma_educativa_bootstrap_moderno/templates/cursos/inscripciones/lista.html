@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="page-title mb-1">Gestión de Inscripciones</h2>
+        <p class="subtle mb-0">Controla el avance, pagos y certificados de los estudiantes.</p>
+    </div>
+    <a href="{% url 'crear_inscripcion' %}" class="btn btn-warning px-4">
+        <i class="fa-solid fa-plus me-2"></i>Nueva inscripción
+    </a>
+</div>
+
+<div class="table-card bg-white p-3">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Estudiante</th>
+                    <th>Curso</th>
+                    <th>Progreso</th>
+                    <th>Calificación</th>
+                    <th>Método pago</th>
+                    <th>Monto</th>
+                    <th>Certificado</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in inscripciones %}
+                <tr>
+                    <td>{{ i.id }}</td>
+                    <td class="fw-semibold">{{ i.estudiante.username }}</td>
+                    <td>{{ i.curso.titulo }}</td>
+                    <td>
+                        <div class="progress" role="progressbar" aria-valuenow="{{ i.progreso_porcentaje }}" aria-valuemin="0" aria-valuemax="100" style="height: 10px;">
+                          <div class="progress-bar" style="width: {{ i.progreso_porcentaje }}%"></div>
+                        </div>
+                        <small class="text-muted">{{ i.progreso_porcentaje }}%</small>
+                    </td>
+                    <td>{{ i.calificacion_dada }}</td>
+                    <td>{{ i.metodo_pago }}</td>
+                    <td>${{ i.monto_pagado }}</td>
+                    <td>
+                        {% if i.certificado_generado %}
+                            <span class="badge text-bg-success">Generado</span>
+                        {% else %}
+                            <span class="badge text-bg-secondary">Pendiente</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-center">
+                        <a href="{% url 'editar_inscripcion' i.id %}" class="btn btn-warning btn-sm">
+                            <i class="fa-solid fa-pen"></i>
+                        </a>
+                        <a href="{% url 'eliminar_inscripcion' i.id %}" class="btn btn-danger btn-sm">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="9" class="text-center py-4 subtle">No hay inscripciones registradas.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
